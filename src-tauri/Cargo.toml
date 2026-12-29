@@ -1,0 +1,31 @@
+[package]
+name = "appcord"
+version = "0.1.0"
+description = "Show the apps you choose in your Discord activity"
+license = "GPL-3.0-only"
+edition = "2021"
+
+[lib]
+name = "appcord_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-process = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+reqwest = { version = "0.13", default-features = false, features = ["gzip", "http2", "json", "query", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

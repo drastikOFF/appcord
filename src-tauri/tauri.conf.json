@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AppCord",
+  "version": "../package.json",
+  "identifier": "io.github.drastikoff.appcord",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "AppCord",
+        "width": 980,
+        "height": 700,
+        "minWidth": 760,
+        "minHeight": 560,
+        "visible": false,
+        "theme": "Dark",
+        "backgroundColor": "#0b0b0b",
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "license": "GPL-3.0-only",
+    "shortDescription": "Show the apps you choose in your Discord activity",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "signingIdentity": "-"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJFQzg5RkEzODcxOEZCMTUKUldRVit4aUhvNS9JTGoxeFJrYTFIblR4NTMzaXMwV2FwSVBIM0pPUHNPTkFxSjBSYThXNWRMYloK",
+      "endpoints": [
+        "https://github.com/drastikOFF/appcord/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

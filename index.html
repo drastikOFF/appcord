@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AppCord</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="edge" data-tauri-drag-region>
+      <h1><button id="home" class="tag" type="button">AppCord</button></h1>
+      <p id="tally" class="tag" data-tauri-drag-region></p>
+      <div>
+        <button id="theme" class="tag" type="button">Light</button>
+        <button id="pause" class="tag" type="button" aria-pressed="false">Pause</button>
+      </div>
+    </header>
+    <div class="screen">
+      <nav aria-label="Your apps">
+        <ul id="list"></ul>
+      </nav>
+      <main id="main"></main>
+    </div>
+    <footer class="edge">
+      <button id="add" class="tag" type="button">+ Add an app</button>
+      <div id="notice" role="status"></div>
+      <button id="open-settings" class="tag" type="button">Settings</button>
+    </footer>
+    <dialog id="picker" aria-labelledby="picker-title">
+      <h2 id="picker-title">Add an app</h2>
+      <input id="search" type="search" placeholder="Search running apps" aria-label="Search running apps" />
+      <ul id="running"></ul>
+      <div class="actions">
+        <button id="browse" class="tag" type="button">Choose a file</button>
+        <button id="cancel" class="tag" type="button">Cancel</button>
+      </div>
+    </dialog>
+  </body>
+</html>
