@@ -50,18 +50,53 @@ In the window, the dots of a logo drift away only while the app is on your profi
 
 ## Install
 
-Download the file for your system from the [releases page](https://github.com/drastikOFF/appcord/releases).
+Download the file for your system from the [releases page](https://github.com/drastikOFF/appcord/releases). It is the only official source.
 
-| System | Tested |
-| - | - |
-| macOS | Yes |
-| Windows | |
-| Linux | |
+| System | File | Tested |
+| - | - | - |
+| macOS | `.dmg` | Yes |
+| Windows | `-setup.exe` | |
+| Linux | `.deb`, `.rpm` or `.AppImage` | |
 
-The builds are not signed with an Apple or Microsoft certificate, so your system may warn you the first time:
+Your system will probably warn you the first time. Apple and Microsoft charge developers to be recognized, and AppCord is a free project that does not pay for it. The warning means that they do not know who made the app, not that they found something wrong with it. The code is all here if you want to check it or build it yourself.
 
-- **macOS:** try to open AppCord, then go to System Settings > Privacy & Security and choose Open Anyway.
-- **Windows:** in the SmartScreen window, choose More info, then Run anyway.
+### macOS
+
+1. Open the `.dmg` file and drag AppCord into the Applications folder.
+2. Open AppCord. macOS blocks it and shows this message. Click **Done**.
+
+```text
+ ________________________________________________________
+|                                                        |
+| "AppCord" Not Opened                                   |
+|                                                        |
+| Apple could not verify "AppCord" is free of malware    |
+| that may harm your Mac or compromise your privacy.     |
+|                                                        |
+| [ Move to Trash ]   not this one                       |
+| [ Done ]            <-- click here                     |
+|________________________________________________________|
+```
+
+3. Open **System Settings > Privacy & Security** and scroll down to **Security**.
+4. Next to the line about AppCord, click **Open Anyway**.
+5. Confirm with your password or Touch ID.
+
+If the line about AppCord is not there, open AppCord once more, then go back to the settings.
+
+### Windows
+
+1. Open the file that ends with `-setup.exe`.
+2. If a blue window says that Windows protected your PC, click **More info**, then **Run anyway**.
+3. Follow the installer.
+
+### Linux
+
+- **Debian, Ubuntu:** `sudo apt install ./AppCord_*_amd64.deb`
+- **Fedora:** `sudo dnf install ./AppCord-*.x86_64.rpm`
+- **Others:** make the AppImage executable with `chmod +x AppCord_*.AppImage`, then open it.
+
+### Discord
 
 The Discord desktop app must be running, with activity sharing turned on in its settings.
 
