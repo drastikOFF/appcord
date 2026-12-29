@@ -1,0 +1,53 @@
+.temple {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.settings {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 18px;
+    padding: 28px 8px;
+    overflow-y: auto;
+}
+
+.settings h2 {
+    font: 60px/0.92 var(--gothic);
+}
+
+.settings small {
+    display: block;
+    font-size: 12px;
+    color: var(--dim);
+}
+
+.settings > .tag {
+    margin-left: 0;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.15;
+}
+
+.column span {
+    flex: none;
+}
+
+.column span:nth-child(2) {
+    flex: 1 1 0;
+    overflow: hidden;
+}
+
+@container (max-width: 600px) {
+    .column:last-child {
+        display: none;
+    }
+}

@@ -138,7 +138,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 
 ### Discord application IDs
 
-Discord displays one activity per application ID, so AppCord has four, in `src-tauri/src/config.rs`. They are public. To try others, set `APPCORD_DISCORD_CLIENT_IDS` to a comma-separated list when you start AppCord. AppCord never needs a client secret or a bot token, so do not add one to the code.
+Discord displays one activity per application ID, so AppCord has four, in `src-tauri/src/config/client_ids.rs`. They are public. To try others, set `APPCORD_DISCORD_CLIENT_IDS` to a comma-separated list when you start AppCord. AppCord never needs a client secret or a bot token, so do not add one to the code.
 
 ### Publish a version
 
@@ -150,15 +150,16 @@ The build needs the `TAURI_SIGNING_PRIVATE_KEY` repository secret, which signs u
 
 ## Code layout
 
-| File | Role |
+| Folder | Role |
 | - | - |
-| `src/main.ts`, `src/style.css` | Interface |
-| `src/art.ts` | Dithered logos and drawings in characters |
-| `src-tauri/src/processes.rs` | Finds running apps |
-| `src-tauri/src/discord.rs` | Talks to Discord |
-| `src-tauri/src/engine.rs` | Decides what to show |
-| `src-tauri/src/logos.rs` | Finds logos |
-| `src-tauri/src/config.rs` | Settings and their limits |
+| `src/` | Interface |
+| `src/entry/` | Page of an app: form, logo search and preview |
+| `src/art/` | Dithered logos and drawings in characters |
+| `src-tauri/src/processes/` | Finds running apps |
+| `src-tauri/src/discord/` | Talks to Discord |
+| `src-tauri/src/engine/` | Decides what to show |
+| `src-tauri/src/logos/` | Finds logos |
+| `src-tauri/src/config/` | Settings and their limits |
 
 ## License
 

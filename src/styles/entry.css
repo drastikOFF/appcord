@@ -1,0 +1,225 @@
+.stage {
+    position: relative;
+    height: 236px;
+}
+
+.stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.stage div {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    max-width: min(62%, 460px);
+}
+
+.stage h2 {
+    width: fit-content;
+    padding-right: 8px;
+    background: var(--bg);
+    font: 60px/0.92 var(--gothic);
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.stage h2.long {
+    font-size: 40px;
+}
+
+.stage p {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 0 4px;
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 216px;
+    gap: 28px;
+    align-items: start;
+    padding: 0 20px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    border-top: 1px solid var(--rule);
+}
+
+.row .label {
+    padding: 7px 0;
+    color: var(--dim);
+}
+
+.row .value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    padding: 2px 0;
+    min-height: 34px;
+}
+
+.row.pair .value {
+    flex-wrap: nowrap;
+}
+
+.row.pair input:first-child {
+    flex: 0 1 38%;
+}
+
+.row small {
+    width: 100%;
+    padding: 0 4px 5px;
+    font-size: 12px;
+    color: var(--dim);
+}
+
+input:not([type="checkbox"], [type="radio"]) {
+    flex: 1 1 160px;
+    min-width: 0;
+    width: 100%;
+    padding: 5px 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    user-select: text;
+    appearance: none;
+}
+
+input::placeholder {
+    color: var(--faint);
+}
+
+input:not([type="checkbox"], [type="radio"]):hover {
+    background: var(--hover);
+}
+
+input:not([type="checkbox"], [type="radio"]):focus {
+    outline: none;
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.path {
+    padding: 4px;
+    font-size: 12px;
+    color: var(--dim);
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.kinds {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.kinds input {
+    position: absolute;
+    opacity: 0;
+}
+
+.kinds span {
+    display: block;
+    padding: 3px 6px;
+}
+
+.kinds label:first-child span {
+    margin-left: -2px;
+}
+
+.kinds label:hover span {
+    background: var(--hover);
+}
+
+.kinds :checked + span {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.kinds :focus-visible + span {
+    outline: 1px solid var(--fg);
+    outline-offset: 2px;
+}
+
+.check {
+    display: flex;
+    padding: 3px 4px;
+}
+
+.check input {
+    appearance: none;
+    flex: none;
+    font: inherit;
+    margin: 0;
+    margin-right: 1ch;
+}
+
+.check input::before {
+    content: "[ ]";
+    white-space: pre;
+}
+
+.check input:checked::before {
+    content: "[x]";
+}
+
+.logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+
+.logos:not(:empty) {
+    padding: 4px 4px 8px;
+}
+
+.logos button {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+}
+
+.logos button:hover {
+    background: var(--fg);
+}
+
+.logos img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+form .actions {
+    position: sticky;
+    bottom: 0;
+    padding: 10px 0 14px;
+    border-top: 1px solid var(--rule);
+    background: var(--bg);
+}
+
+.actions > :last-child {
+    margin-left: auto;
+}
+
+.problem {
+    font-weight: 700;
+    text-wrap: pretty;
+}
