@@ -49,6 +49,7 @@ button.tag.strong:hover:not(:disabled) { background: none; color: inherit; }
 
 /* Frame */
 .edge { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+.edge > :first-child { justify-self: start; }
 .edge > :last-child { justify-self: end; }
 .edge div { display: flex; gap: 8px; }
 .mac header.edge { padding-left: 68px; }

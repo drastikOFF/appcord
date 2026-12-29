@@ -1,15 +1,52 @@
-# AppCord
+```text
+                                %%%%%%%%%%%%         888888888888:
+               XXXXXX::         %%%%%%%%%%%%%.       88888888888888:
+              XXXXXXXX::        %%%%%%%%%%%%%%::     88888...888888:
+             XXXXXXXXXX:        %%%%%:...%%%%%::     88888:: 888888:
+             XXXXXXXXXXX:       %%%%%%%%%%%%%%::     88888888888888:
+            XXXXXX:XXXXX:       %%%%%%%%%%%%%:::     888888888888.:.
+           :XXXXXXXXXXXXX:      %%%%%%%%%%%%.:       8888888......
+           XXXXXXXXXXXXXXX:     %%%%%:.:.....        88888:..
+           XXXXXXXXXXXXXXXX     %%%%%::              88888::
+          XXXXX.:....XXXXXX:    %%%%%::              88888::
+          XXXXX:     XXXXXX:    %%%%:.:               ....:
+          .....:        ...888             ###########         XXXXXXXXXXXX
+    %%%%%%%%%          88888888888.       :##############      XXXXXXXXXXXXX:
+  %%%%%%%%%%%%:       88888888888888:     :##############:     XXXXX:.XXXXXXX:
+ %%%%%%%%%%%%%%:     888888..8888888::    :#####:..:#####:     XXXXX:: XXXXXX::
+%%%%%%:...%%%%%::    88888.::  88888::    :##############:     XXXXX::  XXXXX::
+%%%%%::    ...:      88888::   88888::    :#############:.     XXXXX::  XXXXX::
+%%%%%::              88888::   88888::    :############:.      XXXXX:: XXXXXX::
+%%%%%%:   %%%%%:     888888:  888888::    :#####:.######:      XXXXXXXXXXXXX:.:
+%%%%%%%.%%%%%%%::    888888888888888::    :#####: :######:     XXXXXXXXXXXX:.:
+ %%%%%%%%%%%%%%::     .888888888888::     :#####:  :#####::    XXXXXXXXXX:..
+   %%%%%%%%%%.::       .:888888.:..:      :####.:    .....:     ......:
+     ..%%.:...             .....
+```
 
-Show the apps you choose in your Discord activity. Works on Windows, macOS and Linux.
+**Show the apps you choose in your Discord activity.** Free and open source, for Windows, macOS and Linux.
 
-Pick an app that is running, or choose its file. Whenever it runs, AppCord shows it on your Discord profile. For each app you can set:
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/light.png">
+  <img src="docs/dark.png" alt="AppCord with Blender selected: its logo drawn in black and white dots, its settings, and a preview of the Discord profile">
+</picture>
 
-- the name, the activity type and two lines of text
-- the elapsed time
-- a logo, found from the app's name, or any image with a public `https://` link
-- up to two buttons with links
+## What it does
 
-AppCord stays in the menu bar or notification area, can start with your computer, and tells you when an update is available.
+```text
+ Blender ............... shown      name, type and two lines of text
+ DaVinci Resolve ....... shown      a logo, found from the app's name
+ Visual Studio Code .... shown      the elapsed time
+ League of Legends ..... closed     up to two buttons with links
+```
+
+Pick an app that is running, or choose its file. Whenever it runs, AppCord shows it on your Discord profile, up to four apps at once. It stays in the menu bar or notification area, can start with your computer, and tells you when an update is available.
+
+In the window, the dots of a logo drift away only while the app is on your profile. If they stand still, nobody sees it.
+
+| `[ + Add an app ]` | `[ Settings ]` |
+| - | - |
+| ![The list of running apps, with a search field](docs/add.png) | ![The settings, between two columns drawn in characters](docs/settings.png) |
 
 ## Install
 
@@ -24,7 +61,7 @@ The Discord desktop app must be running, with activity sharing turned on in its 
 
 ## Good to know
 
-- AppCord shows up to four apps at once. If more are running, the four opened last are shown. To show only one, turn on "Show one app at a time" in the settings.
+- If more than four apps are running, the four opened last are shown. To show only one, turn on "Show one app at a time" in the settings.
 - Discord displays a single "Playing" activity. If several of your apps use this type, the one opened first keeps it and the others appear as "Watching".
 - You may not see your own buttons on your profile. Other people do.
 - Programs run by an interpreter, such as Python scripts, appear as the interpreter.
