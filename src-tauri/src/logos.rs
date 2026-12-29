@@ -126,7 +126,12 @@ impl Finder {
         // Setting it fails only if one is already set, which suits us too.
         #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
-        let http = reqwest::Client::builder().timeout(Duration::from_secs(12)).user_agent("AppCord").build()?;
+        // Also applies to redirects, so an image link cannot lead to an unencrypted address.
+        let http = reqwest::Client::builder()
+            .https_only(true)
+            .timeout(Duration::from_secs(12))
+            .user_agent("AppCord")
+            .build()?;
         Ok(Self { http, games: Arc::default() })
     }
 
@@ -252,6 +257,28 @@ mod tests {
         let url = "https://cdn.discordapp.com/app-icons/1/h.png?size=256";
         assert_eq!(parse_discord(&discord), [logo("D", url, "Discord")]);
         assert!(parse_discord(&json!({ "error": true })).is_empty());
+    }
+
+    #[test]
+    fn never_connects_without_https() {
+        // Nothing may reach this server, even though it is there.
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        server.set_nonblocking(true).unwrap();
+        let url = format!("http://{}", server.local_addr().unwrap());
+        let sent = tauri::async_runtime::block_on(Finder::new().unwrap().http.get(url).send());
+        assert!(sent.is_err());
+        assert!(server.accept().is_err());
+    }
+
+    /// Uses the network: `cargo test -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn refuses_a_redirect_that_drops_https() {
+        let finder = Finder::new().unwrap();
+        let get = |url: &str| tauri::async_runtime::block_on(finder.image(url));
+        let redirect = "https://httpbingo.org/redirect-to?url=";
+        assert!(get(&format!("{redirect}https%3A%2F%2Fexample.com%2F")).is_ok());
+        assert!(get(&format!("{redirect}http%3A%2F%2Fexample.com%2F")).is_err());
     }
 
     /// Uses the network: `cargo test -- --ignored --nocapture`
