@@ -52,6 +52,12 @@ In the window, the dots of a logo drift away only while the app is on your profi
 
 Download the file for your system from the [releases page](https://github.com/drastikOFF/appcord/releases).
 
+| System | Tested |
+| - | - |
+| macOS | Yes |
+| Windows | |
+| Linux | |
+
 The builds are not signed with an Apple or Microsoft certificate, so your system may warn you the first time:
 
 - **macOS:** try to open AppCord, then go to System Settings > Privacy & Security and choose Open Anyway.
