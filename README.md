@@ -57,7 +57,13 @@ The builds are not signed with an Apple or Microsoft certificate, so your system
 - **macOS:** try to open AppCord, then go to System Settings > Privacy & Security and choose Open Anyway.
 - **Windows:** in the SmartScreen window, choose More info, then Run anyway.
 
-The Discord desktop app must be running, with activity sharing turned on in its settings. Discord in a browser does not work.
+The Discord desktop app must be running, with activity sharing turned on in its settings.
+
+### If you use Discord in a browser
+
+AppCord cannot reach Discord in a browser: only the desktop app accepts activities from other programs. Keep the desktop app open in the background, signed in to the same account, and go on using Discord in your browser.
+
+There is no browser extension, on purpose. It would have to modify Discord's page, which [Discord's terms](https://discord.com/terms) forbid, and your account could be suspended.
 
 ## Good to know
 
