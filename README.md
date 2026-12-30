@@ -24,7 +24,9 @@
      ..%%.:...             .....
 ```
 
-**Show the apps you choose in your Discord activity.** Free and open source, for Windows, macOS and Linux.
+# AppCord: custom Discord Rich Presence for any app
+
+**Show the apps you choose in your Discord activity, up to four at once.** Free and open source, for Windows, macOS and Linux. No Discord developer account needed.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/light.png">
