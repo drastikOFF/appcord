@@ -29,8 +29,8 @@
 **Show the apps you choose in your Discord activity, up to four at once.** Free and open source, for Windows, macOS and Linux. No Discord developer account needed.
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/light.png">
-  <img src="docs/dark.png" alt="AppCord with Blender selected: its logo drawn in black and white dots, its settings, and a preview of the Discord profile">
+  <source media="(prefers-color-scheme: light)" srcset="docs/demo-light.gif">
+  <img src="docs/demo-dark.gif" alt="Adding Blender to AppCord: its logo turns into black and white dots, which start to drift away once the app is shown on Discord">
 </picture>
 
 ## What it does
