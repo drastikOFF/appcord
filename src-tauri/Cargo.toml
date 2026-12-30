@@ -1,6 +1,6 @@
 [package]
 name = "appcord"
-version = "0.1.1"
+version = "0.1.2"
 description = "Show the apps you choose in your Discord activity"
 license = "GPL-3.0-only"
 edition = "2021"
