@@ -9,8 +9,6 @@
     "core:window:allow-start-dragging",
     "core:window:allow-set-theme",
     "autostart:default",
-    "dialog:allow-open",
-    "process:allow-restart",
-    "updater:default"
+    "dialog:allow-open"
   ]
 }

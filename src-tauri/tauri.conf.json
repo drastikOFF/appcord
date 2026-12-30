@@ -13,6 +13,7 @@
     "windows": [
       {
         "label": "main",
+        "create": false,
         "title": "AppCord",
         "width": 980,
         "height": 700,

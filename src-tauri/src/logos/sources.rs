@@ -1,11 +1,43 @@
 use super::Logo;
+use serde::Deserialize;
 use serde_json::Value;
+
+const GAME_ICONS: &str = "https://cdn.discordapp.com/app-icons";
 
 #[derive(Clone, Copy)]
 pub enum Store {
     MacApps,
     Flathub,
     PhoneApps,
+}
+
+/// Only what is needed from the list of games of Discord, which is large.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Game {
+    id: String,
+    pub name: String,
+    icon_hash: Option<String>,
+}
+
+impl Game {
+    pub fn has_icon(&self) -> bool
+    {
+        self.icon_hash.is_some()
+    }
+
+    pub fn make_logo(&self) -> Option<Logo>
+    {
+        let hash = self.icon_hash.as_ref()?;
+        let url = format!("{GAME_ICONS}/{}/{hash}.png?size=256", self.id);
+
+        Some(Logo {
+            name: self.name.clone(),
+            url,
+            source: "Discord",
+            sure: false,
+        })
+    }
 }
 
 fn make_logo(name: &Value, url: String, source: &'static str) -> Option<Logo>
@@ -28,19 +60,6 @@ fn parse_flathub_app(app: &Value) -> Option<Logo>
     make_logo(&app["name"], app["icon"].as_str()?.to_string(), "Flathub")
 }
 
-fn parse_game(game: &Value) -> Option<Logo>
-{
-    let id = game["id"].as_str()?;
-    let hash = game["icon_hash"].as_str()?;
-    let folder = "https://cdn.discordapp.com/app-icons";
-
-    make_logo(
-        &game["name"],
-        format!("{folder}/{id}/{hash}.png?size=256"),
-        "Discord",
-    )
-}
-
 fn parse_list(list: &Value, parse: fn(&Value) -> Option<Logo>) -> Vec<Logo>
 {
     list.as_array().into_iter().flatten().filter_map(parse).collect()
@@ -52,9 +71,4 @@ pub fn parse_store(store: Store, answer: &Value) -> Vec<Logo>
         Store::Flathub => parse_list(&answer["hits"], parse_flathub_app),
         _ => parse_list(&answer["results"], parse_store_app),
     }
-}
-
-pub fn parse_games(answer: &Value) -> Vec<Logo>
-{
-    parse_list(answer, parse_game)
 }

@@ -18,8 +18,8 @@ import { goHome, openSettings, render, renderStatuses } from "./navigation";
 import { browseFiles, closePicker, openPicker, renderRunning } from "./picker";
 import { loadSnapshot, state } from "./state";
 import { restoreTheme, toggleTheme } from "./theme";
-import type { Statuses } from "./types";
-import { checkQuietly } from "./updates";
+import type { Offer, Statuses } from "./types";
+import { bindUpdateDialog, showOffer, showPendingUpdate } from "./updates";
 
 const FONTS = ['24px "Jacquard 24"', '700 24px "Cousine"'];
 
@@ -38,6 +38,7 @@ function bindControls(): void
     getById("pause").onclick = togglePause;
     getById("search").oninput = renderRunning;
     getById("theme").onclick = toggleTheme;
+    bindUpdateDialog();
 }
 
 async function listenToApp(): Promise<void>
@@ -50,6 +51,7 @@ async function listenToApp(): Promise<void>
         state.config.paused = payload;
         renderStatuses();
     });
+    await listen<Offer>("update", ({ payload }) => showOffer(payload));
 }
 
 /** The drawings are made from the letters of these fonts. */
@@ -71,7 +73,7 @@ async function start(): Promise<void>
     await loadSnapshot();
     await loadFonts();
     render();
-    void checkQuietly();
+    await showPendingUpdate();
 }
 
 void start();

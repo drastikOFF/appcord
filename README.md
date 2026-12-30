@@ -114,7 +114,7 @@ There is no browser extension, on purpose. It would have to modify Discord's pag
 - You may not see your own buttons on your profile. Other people do.
 - Programs run by an interpreter, such as Python scripts, appear as the interpreter.
 - On Linux, some launchers are scripts that start another program. Pick the app from the running list rather than by file.
-- Your settings stay on your computer. AppCord talks to the local Discord app, to GitHub to look for updates, and to the image links you use. To suggest a logo, it sends the app's name to the App Store and Flathub, and downloads Discord's public list of games when needed.
+- Your settings stay on your computer. AppCord talks to the local Discord app, to GitHub to look for updates when it starts and once a day, and to the image links you use. To suggest a logo, it sends the app's name to the App Store and Flathub, and downloads Discord's public list of games when needed.
 
 ## Build from source
 
@@ -161,6 +161,8 @@ The build needs the `TAURI_SIGNING_PRIVATE_KEY` repository secret, which signs u
 | `src-tauri/src/engine/` | Decides what to show |
 | `src-tauri/src/logos/` | Finds logos |
 | `src-tauri/src/config/` | Settings and their limits |
+| `src-tauri/src/updates/` | Looks for updates |
+| `src-tauri/src/window/` | Opens and closes the window |
 
 ## License
 

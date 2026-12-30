@@ -35,4 +35,7 @@ export type Logo = {
 
 export type Snapshot = { config: Config; statuses: Statuses; slots: number };
 
+/** An update, and the version that it replaces. */
+export type Offer = { version: string; current: string };
+
 export type View = "home" | "entry" | "settings";

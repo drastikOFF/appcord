@@ -1,11 +1,13 @@
 use crate::{
-    commands::{apps, settings},
+    commands::{apps, settings, updates},
     config::Config,
     dock::start_hidden,
     engine,
     logos::Finder,
     state::AppState,
-    tray, window,
+    tray,
+    updates::{watch, Updates},
+    window::{self, SharedState},
 };
 use std::{
     error::Error,
@@ -68,6 +70,8 @@ fn set_up(app: &mut App) -> Result<(), Box<dyn Error>>
     let (wake, woken) = mpsc::channel();
 
     app.manage(Finder::new()?);
+    app.manage(SharedState::default());
+    app.manage(Updates::default());
     app.manage(AppState::new(config.clone(), path, wake));
     start_engine(app.handle(), config, woken);
     let tray = tray::build(app.handle());
@@ -75,6 +79,8 @@ fn set_up(app: &mut App) -> Result<(), Box<dyn Error>>
         eprintln!("No tray icon: {e}");
     }
     open_first_window(app, tray.is_ok());
+    let handle = app.handle().clone();
+    thread::spawn(move || watch(handle));
     Ok(())
 }
 
@@ -90,24 +96,31 @@ fn add_plugins(builder: Builder<Wry>) -> Builder<Wry>
         }))
         .plugin(tauri_plugin_autostart::init(launcher, flags))
         .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+}
+
+fn add_commands(builder: Builder<Wry>) -> Builder<Wry>
+{
+    builder.invoke_handler(tauri::generate_handler![
+        settings::get_snapshot,
+        settings::save_entry,
+        settings::delete_entry,
+        settings::set_single,
+        settings::set_paused,
+        apps::list_running_apps,
+        apps::describe_file,
+        apps::find_logos,
+        apps::load_image,
+        updates::get_update,
+        updates::check_update,
+        updates::install_update,
+        updates::postpone_update
+    ])
 }
 
 pub fn run()
 {
-    add_plugins(Builder::default())
-        .invoke_handler(tauri::generate_handler![
-            settings::get_snapshot,
-            settings::save_entry,
-            settings::delete_entry,
-            settings::set_single,
-            settings::set_paused,
-            apps::list_running_apps,
-            apps::describe_file,
-            apps::find_logos,
-            apps::load_image
-        ])
+    add_commands(add_plugins(Builder::default()))
         .setup(set_up)
         .on_window_event(window::handle_event)
         .build(tauri::generate_context!())

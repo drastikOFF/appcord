@@ -1,11 +1,12 @@
 use super::{
     names::{get_search_name, match_names, Match},
     ranking::rank_logos,
-    sources::{parse_games, parse_store, Store},
+    sources::{parse_store, Game, Store},
     Logo,
 };
 use reqwest::{Client, Error, RequestBuilder};
-use serde_json::{json, Value};
+use serde::de::DeserializeOwned;
+use serde_json::json;
 use std::{
     sync::{Arc, Mutex},
     time::Duration,
@@ -24,11 +25,11 @@ const STORES: [Store; 3] = [Store::MacApps, Store::Flathub, Store::PhoneApps];
 
 type Found = Result<Vec<Logo>, Error>;
 
-/// Discord's list of games is large, so it is loaded once, when needed.
+/// The list of games of Discord is only loaded when it is needed.
 #[derive(Clone)]
 pub struct Finder {
     pub http: Client,
-    games: Arc<Mutex<Option<Vec<Logo>>>>,
+    games: Arc<Mutex<Option<Arc<Vec<Game>>>>>,
 }
 
 impl Finder {
@@ -48,7 +49,10 @@ impl Finder {
         Ok(Self { http, games: Arc::default() })
     }
 
-    async fn load_json(&self, request: RequestBuilder) -> Result<Value, Error>
+    async fn load_json<T: DeserializeOwned>(
+        &self,
+        request: RequestBuilder,
+    ) -> Result<T, Error>
     {
         request.send().await?.error_for_status()?.json().await
     }
@@ -89,15 +93,31 @@ impl Finder {
         answers
     }
 
-    async fn load_games(&self) -> Found
+    async fn load_games(&self) -> Result<Arc<Vec<Game>>, Error>
     {
         if let Some(games) = self.games.lock().unwrap().clone() {
             return Ok(games);
         }
-        let answer = self.load_json(self.http.get(GAMES)).await?;
-        let games = parse_games(&answer);
+        let mut games: Vec<Game> =
+            self.load_json(self.http.get(GAMES)).await?;
+        games.retain(Game::has_icon);
+        games.shrink_to_fit();
+        let games = Arc::new(games);
         *self.games.lock().unwrap() = Some(games.clone());
         Ok(games)
+    }
+
+    async fn search_games(&self, name: &str) -> Found
+    {
+        let games = self.load_games().await?;
+        let is_match =
+            |game: &&Game| match_names(name, &game.name) != Match::None;
+
+        Ok(games
+            .iter()
+            .filter(is_match)
+            .filter_map(Game::make_logo)
+            .collect())
     }
 
     pub async fn find(&self, name: &str) -> Result<Vec<Logo>, String>
@@ -108,7 +128,7 @@ impl Finder {
         let mut answers = self.search_stores(&name).await;
 
         if !answers.iter().flatten().flatten().any(is_exact) {
-            answers.push(self.load_games().await);
+            answers.push(self.search_games(&name).await);
         }
         if answers.iter().all(Result::is_err) {
             return Err(OFFLINE.into());

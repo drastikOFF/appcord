@@ -1,7 +1,7 @@
 use crate::logos::{
     names::{get_search_name, match_names, Match},
     ranking::rank_logos,
-    sources::{parse_games, parse_store, Store},
+    sources::{parse_store, Game, Store},
     Logo,
 };
 use serde_json::json;
@@ -82,13 +82,16 @@ fn reads_the_stores()
 fn reads_the_games()
 {
     let games = json!([
-        { "id": "1", "name": "D", "icon_hash": "h" },
+        { "id": "1", "name": "D", "icon_hash": "h", "aliases": ["x"] },
         { "id": "2", "name": "E", "icon_hash": null },
     ]);
     let url = "https://cdn.discordapp.com/app-icons/1/h.png?size=256";
-    let found = parse_games(&games);
+    let games: Vec<Game> = serde_json::from_value(games).unwrap();
+    let logo = games[0].make_logo().unwrap();
 
-    assert_eq!(found.len(), 1);
-    assert_eq!(found[0].url, url);
-    assert!(parse_games(&json!({ "error": true })).is_empty());
+    assert_eq!(logo.name, "D");
+    assert_eq!(logo.url, url);
+    assert!(games[0].has_icon());
+    assert!(!games[1].has_icon());
+    assert_eq!(games[1].make_logo(), None);
 }

@@ -8,6 +8,7 @@ mod logos;
 mod processes;
 mod state;
 mod tray;
+mod updates;
 mod window;
 
 pub use app::run;
