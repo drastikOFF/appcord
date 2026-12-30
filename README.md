@@ -57,7 +57,7 @@ Download the file for your system from the [releases page](https://github.com/dr
 | System | File | Tested |
 | - | - | - |
 | macOS | `.dmg` | Yes |
-| Windows | `-setup.exe` | |
+| Windows | `-setup.exe` | Yes |
 | Linux | `.deb`, `.rpm` or `.AppImage` | |
 
 Your system will probably warn you the first time. Apple and Microsoft charge developers to be recognized, and AppCord is a free project that does not pay for it. The warning means that they do not know who made the app, not that they found something wrong with it. The code is all here if you want to check it or build it yourself.
