@@ -1,44 +1,21 @@
 use super::{selection::Shown, status::Status, Statuses};
 use crate::{
     config::{Config, Entry},
-    discord::{build_activity, Request, Session},
+    discord::{build_activity, Broadcast, Sockets},
     processes::{find_process, Proc},
 };
 use std::collections::HashMap;
 
-struct Active {
-    session: Session,
-    client_id: String,
-    sent: Option<Request>,
-}
-
 /// The apps on the profile. Each one keeps its application ID while shown.
 pub struct Display {
     client_ids: Vec<String>,
-    actives: HashMap<String, Active>,
-}
-
-impl Active {
-    fn start(client_id: String) -> Self
-    {
-        let session = Session::start(client_id.clone());
-
-        Self { session, client_id, sent: None }
-    }
-
-    fn show(&mut self, request: Request)
-    {
-        if self.sent.as_ref() != Some(&request) {
-            self.session.send(request.clone());
-            self.sent = Some(request);
-        }
-    }
+    broadcasts: HashMap<String, Broadcast>,
 }
 
 impl Display {
     pub fn new(client_ids: Vec<String>) -> Self
     {
-        Self { client_ids, actives: HashMap::new() }
+        Self { client_ids, broadcasts: HashMap::new() }
     }
 
     pub fn count_slots(&self) -> usize
@@ -49,35 +26,35 @@ impl Display {
     fn find_free_id(&self) -> Option<String>
     {
         let is_free =
-            |id: &&String| self.actives.values().all(|a| a.client_id != **id);
+            |id: &&String| self.broadcasts.values().all(|b| !b.has_id(id));
 
         self.client_ids.iter().find(is_free).cloned()
     }
 
-    fn find_or_start(&mut self, id: &str) -> Option<&mut Active>
+    fn find_or_create(&mut self, id: &str) -> Option<&mut Broadcast>
     {
-        if !self.actives.contains_key(id) {
-            let active = Active::start(self.find_free_id()?);
-            self.actives.insert(id.to_string(), active);
+        if !self.broadcasts.contains_key(id) {
+            let broadcast = Broadcast::new(self.find_free_id()?);
+            self.broadcasts.insert(id.to_string(), broadcast);
         }
-        self.actives.get_mut(id)
+        self.broadcasts.get_mut(id)
     }
 
-    pub fn update(&mut self, shown: &[Shown])
+    pub fn update(&mut self, shown: &[Shown], sockets: &Sockets)
     {
-        self.actives.retain(|id, _| shown.iter().any(|s| s.entry.id == *id));
+        self.broadcasts.retain(|id, _| shown.iter().any(|s| s.entry.id == *id));
         for Shown { entry, proc, kind } in shown {
             let activity = build_activity(entry, *kind, proc.started);
-            if let Some(active) = self.find_or_start(&entry.id) {
-                active.show((proc.pid, activity));
+            if let Some(broadcast) = self.find_or_create(&entry.id) {
+                broadcast.send((proc.pid, activity), sockets);
             }
         }
     }
 
     fn read_status(&self, entry: &Entry, procs: &[Proc]) -> Status
     {
-        if let Some(active) = self.actives.get(&entry.id) {
-            return active.session.get_link().into();
+        if let Some(broadcast) = self.broadcasts.get(&entry.id) {
+            return broadcast.get_link().into();
         }
         match find_process(&entry.target, procs) {
             Some(_) => Status::Running,

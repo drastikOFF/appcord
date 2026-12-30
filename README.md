@@ -109,6 +109,7 @@ There is no browser extension, on purpose. It would have to modify Discord's pag
 ## Good to know
 
 - If more than four apps are running, the four opened last are shown. To show only one, turn on "Show one app at a time" in the settings.
+- If several accounts are connected in Discord, your apps appear on all of them. Someone who sees two of your profiles could guess that they belong to the same person. Pause AppCord, or disconnect an account from Discord, if you do not want that.
 - Discord displays a single "Playing" activity. If several of your apps use this type, the one opened first keeps it and the others appear as "Watching".
 - You may not see your own buttons on your profile. Other people do.
 - Programs run by an interpreter, such as Python scripts, appear as the interpreter.

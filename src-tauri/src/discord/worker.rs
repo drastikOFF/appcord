@@ -12,8 +12,11 @@ use std::{
     time::{Duration, Instant},
 };
 
-const RETRY: Duration = Duration::from_secs(5);
-const PING_EVERY: Duration = Duration::from_secs(15);
+const RETRY: Duration = Duration::from_secs(2);
+
+/// Discord closes its connections when the user changes account. Frequent
+/// pings are cheap, and notice it quickly.
+const PING_EVERY: Duration = Duration::from_secs(2);
 
 /// Owns one connection to Discord, and opens it again when it is lost.
 pub struct Worker<S, F> {
@@ -59,6 +62,7 @@ impl<S: Read + Write, F: Fn() -> Result<S>> Worker<S, F> {
     {
         let mut stream = (self.open)()?;
 
+        self.set_link(Link::Connecting);
         send_handshake(&mut stream, &self.client_id)?;
         self.is_sent = false;
         Ok(stream)

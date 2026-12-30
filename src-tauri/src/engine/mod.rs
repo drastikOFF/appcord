@@ -8,6 +8,7 @@ pub use status::Statuses;
 
 use crate::{
     config::{get_client_ids, Config},
+    discord::list_sockets,
     processes::Scanner,
 };
 use display::Display;
@@ -54,7 +55,7 @@ pub fn run(
         let config = config.lock().unwrap().clone();
         let procs = scanner.scan();
         let shown = select_entries(&config, &procs, display.count_slots());
-        display.update(&shown);
+        display.update(&shown, &list_sockets());
         let statuses = display.read_statuses(&config, &procs);
         if statuses != last {
             report(&statuses);

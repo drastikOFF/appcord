@@ -1,6 +1,7 @@
 use super::{socket::open_socket, worker::Worker};
 use serde_json::Value;
 use std::{
+    path::PathBuf,
     sync::{
         mpsc::{self, Sender},
         Arc, Mutex,
@@ -11,26 +12,27 @@ use std::{
 /// A process identifier and its activity.
 pub type Request = (u32, Value);
 
-#[derive(Clone, Debug, PartialEq)]
+/// From the worst to the best.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Link {
+    Failed(String),
     Connecting,
     Shown,
-    Failed(String),
 }
 
-/// Discord ties an activity to the connection that set it, so each displayed
-/// app has its own. Dropping the session removes the activity.
+/// One activity on one account. Dropping the session removes the activity.
 pub struct Session {
     requests: Sender<Request>,
     link: Arc<Mutex<Link>>,
 }
 
 impl Session {
-    pub fn start(client_id: String) -> Self
+    pub fn start(socket: PathBuf, client_id: String) -> Self
     {
         let (requests, received) = mpsc::channel();
         let link = Arc::new(Mutex::new(Link::Connecting));
-        let worker = Worker::new(open_socket, client_id, link.clone());
+        let open = move || open_socket(&socket);
+        let worker = Worker::new(open, client_id, link.clone());
 
         thread::spawn(move || worker.run(received));
         Self { requests, link }
